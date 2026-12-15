@@ -1,0 +1,51 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+
+{\large\bfseries Acquisition function of the earlier draft (Sections 4.3 and 4.4)}
+
+Equation numbers and notation are those of the draft.
+
+\textbf{Gradient information.} For a candidate query set $\hat{X} = \mathcal{D} \cup \{x\}_t$,
+\begin{equation}
+\mathcal{I}_{\nabla}(x) = \operatorname{Tr}\Bigl( \nabla_x \mathbf{k}_{x,\hat{X}}
+  \bigl( K_{\hat{X},\hat{X}} + \sigma_{\mathrm{on}}^2 I \bigr)^{-1}
+  \bigl( \nabla_x \mathbf{k}_{x,\hat{X}} \bigr)^{\top} \Bigr).
+\tag{13}
+\end{equation}
+
+\textbf{Active sampling policy.}
+\begin{equation}
+x^{*} = \arg\max_{x \in \mathcal{S}} \biggl( (1-\lambda)\,\frac{\sigma_h^2(x)}{\sigma_{\max}^2}
+  + \lambda\,\frac{\mathcal{I}_{\nabla}(x)}{\mathcal{I}_{\max}} \biggr).
+\tag{14}
+\end{equation}
+
+\textbf{Robust feasibility.}
+\begin{equation}
+\gamma(x) = \mu_{\nabla h}^{\top}(\bm{x}) f(\bm{x}) + \mu_{\nabla h}^{\top}(\bm{x}) g(\bm{x})\bm{u}
+  - \| f(\bm{x}) + g(\bm{x})\bm{u} \|\, e_{\nabla h}(x) + \alpha_h\bigl( \mu_h(\bm{x}) - e_h(\bm{x}) \bigr).
+\tag{15}
+\end{equation}
+
+\textbf{Sensitivities to the error bounds.}
+\begin{align}
+V_{\nabla h} &= \frac{\partial \gamma(x)}{\partial e_{\nabla h}(x)} = -\| f(x) + g(x) u_{\mathrm{safe}}(x) \|,
+\tag{16}\\[4pt]
+V_h &= \frac{\partial \gamma(x)}{\partial e_h(x)} = -\alpha.
+\tag{17}
+\end{align}
+
+\textbf{Adaptive weight.}
+\begin{align}
+\lambda(x) &= \frac{V_{\nabla h}}{V_{\nabla h} + V_h},
+\tag{18}\\[4pt]
+1 - \lambda(x) &= \frac{V_h}{V_{\nabla h} + V_h}.
+\tag{19}
+\end{align}
+
+\end{document}
